@@ -93,6 +93,8 @@ async function main() {
     const upd = {
       rastreioInfo: { status: r.status, local: r.local || '', quando: r.quando || '', previsao: r.previsao || '', fonte: nome + ' (automático)', consultado: agora },
     };
+    // Guarda a primeira previsão da transportadora: se ela não cumprir, o painel marca o atraso como dela.
+    if (r.previsao && !c.x.prevTransp) upd.prevTransp = r.previsao;
     if (r.entregue) {
       const d = r.dataEntrega || hoje();
       Object.assign(upd, {
